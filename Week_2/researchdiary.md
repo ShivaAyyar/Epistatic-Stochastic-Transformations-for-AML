@@ -15,11 +15,11 @@ Reading the previous Goodfellow paper on Generative Adversarial Nets (Goodfellow
 
 Installing/learning how to use Jupyter - 0.5 hrs
 
-Generating code via ChatGPT to recreate Goodfellow and reading . Chat log can be found via this [link](INSERT LINK!!!!) - 1
+Generating code via ChatGPT to recreate Goodfellow and reading . Chat log can be found via this [link](https://chatgpt.com/share/68e008bb-9810-8003-ab5a-ebf0d5872b16) - 1 hr
 
 Completing my diary entry - 0.5 hrs
 
-Looking at papers that cite the Buckman Paper, came across this: [Obfuscated Gradients Give a False Sense of Security: Circumventing Defenses to Adversarial Examples](https://github.com/cwru-courses/csds440-f25-ssa163/blob/main/Papers/Obfuscated_Gradients_Give_a_False_Sense_of_Security.pdf)
+Looking at papers that cite the Buckman Paper, came across this: [Obfuscated Gradients Give a False Sense of Security: Circumventing Defenses to Adversarial Examples](https://github.com/cwru-courses/csds440-f25-ssa163/blob/main/Papers/Obfuscated_Gradients_Give_a_False_Sense_of_Security.pdf) Citation: Athalye, Anish, et al. “Obfuscated Gradients Give a False Sense of Security: Circumventing Defenses to Adversarial Examples.” ArXiv.org, 30 July 2018, arxiv.org/abs/1802.00420.
 
 3. Summarize what you have learned **this week** from the resources above. Be clear, detailed and precise. It is ok to be uncertain about the content. Do **not** copy/paste content from any resource.
 
@@ -29,15 +29,13 @@ Figure 2: Shows convergence rate (how fast it takes for the model to learn/becom
 
 Figure 4: Shows the accuracy as the number of discretization buckets changes
 
-Figure 5: Same as Fig 2
-
 Figure 6: Shows how strong the gradient is as the iterations of the gradient based attacks increases: shows how the first few steps are not as informative, nor the later steps. However for the vanilla model, the steps continue to be informative.
 
 I found the general idea of the GAN paper fascinating. From my understanding, you have two models, one is a generative model and the other is a discriminative model (classifier). It is the generative models job to create examples similar to the training set of examples, and it is the discriminative model's job to identify if an example given to it came from the original data set or from the generative model. This iterative process, where each model improves with the other, forces the generative model to improve until its outputs are indistinguishable from the training examples. I particularly found the faces generated from the model quite striking as the seemed to be almost rational faces -- something I would expect to be quite challenging for a simple-ish model to recreate. I clearly see how this ties into the next paper, as the generative model is like the adversary to the classifier. However, the tone is a bit differnt, as I wonder if in the GAN if either model gets too good before the other can respond, would the system break down and neither improves? Sort of like in evolution, if one species out competes the other, there is no more pressure to evolve.
 
 4. Describe any new ideas you may have had as you were studying the resources, and if you did any follow ups to investigate these ideas.
 
-Answer: Something I was curious about was if the thermometer encoding was randomized, would that make the model more resistant to an adversarial attack (ie if a pixel value of 128 could be represented as "000111" -- standard -- or equivalently "001011", or any random order of that binary vector). The distance between any two points would still be the same, however this randomness may confuse the model during training. This question isn't really grounded in any strong rationale, just more of a curiousity. I have not really spent time looking into this.
+Answer: I have been giving a bit more thought into what makes gradient approaches fail. Certainly the non-linear encodings that Buckman et al. use, but given my proposal from last week, what about stochastic encodings? As in if I take the thermometer encoding approach and scramble the vector positions. The distance ordering is thus still preserved, but perhaps this randomness will force the model to generalize (or perhaps fail at learning). As mentioned above and later, I got started trying to build a framework to test this using ChatGPT. I also found a paper titled [Adversarial attacks and defenses using feature-space stochasticity](https://www.sciencedirect.com/science/article/abs/pii/S0893608023004422) I would like to read on this topic. In addition, though it is a bit less concrete, I would also be interested in exploring the idea mentioned at the end of the last section -- can the discriminative or generative model lear too fast to where it inhibits the improvement of its complement.
 
 5. If you implemented/ran any code or algorithms from the resources or while investigating any new ideas, describe what you did. Link to a jupyter notebook in your Week_n folder showing the runs. You may also include python files containing code in your Week_n folder. If so, their content should be described here. If you forked another repo or imported pre-built code, please provide a link. If an AI tool wrote part of the code, please provide a session transcript in the Week_n folder and link to it here. If any part of the code did not run or did not behave as expected, describe your best guess why and possible fixes.
 
