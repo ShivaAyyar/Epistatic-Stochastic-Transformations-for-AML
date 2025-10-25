@@ -61,13 +61,10 @@ def decode_thermometer(x_encoded: torch.Tensor, levels: int = 10) -> torch.Tenso
 def encode_to_onehot(x: torch.Tensor, levels: int = 10) -> torch.Tensor:
     """
     One-hot encode pixel values by discretizing into `levels` bins.
-    Each pixel is represented by a one-hot vector of length `levels`.
-
-    For example (levels=5):
-        x = 0.6 → bin=3 → [0, 0, 1, 0, 0]
     """
     bins = torch.linspace(0, 1, steps=levels + 1, device=x.device)
-    idx = torch.bucketize(x, bins) - 1  # [B,C,H,W] integer indices
+    idx = torch.bucketize(x, bins) - 1
+    idx = torch.clamp(idx, 0, levels - 1)  # <-- FIX: Clamp to valid range
     onehot = torch.nn.functional.one_hot(idx, num_classes=levels).permute(0, 1, 4, 2, 3).float()
     return onehot.view(x.size(0), x.size(1) * levels, x.size(2), x.size(3))
 

@@ -75,36 +75,18 @@ class MadryCNN(nn.Module):
 
 
 class ThermometerCNN(nn.Module):
-    """
-    Same architecture as MadryCNN, but the input channel dimension
-    scales with the thermometer encoding levels.
-
-    For example, if levels=10, each original pixel channel becomes
-    10 binary channels stacked depthwise.
-    """
-
-    def __init__(self, levels: int = 10, num_classes: int = 10):
+    def __init__(self, levels=10):
         super().__init__()
-        in_channels = levels  # 10 thermometer levels for grayscale MNIST
-        self.features = nn.Sequential(
-            nn.Conv2d(in_channels, 32, 3, stride=1, padding=1),
-            nn.ReLU(inplace=True),
-            nn.Conv2d(32, 32, 3, stride=1, padding=1),
-            nn.ReLU(inplace=True),
-            nn.MaxPool2d(2),
-
-            nn.Conv2d(32, 64, 3, stride=1, padding=1),
-            nn.ReLU(inplace=True),
-            nn.Conv2d(64, 64, 3, stride=1, padding=1),
-            nn.ReLU(inplace=True),
-            nn.MaxPool2d(2),
-        )
-        self.fc1 = nn.Linear(64 * 7 * 7, 512)
-        self.fc2 = nn.Linear(512, num_classes)
+        self.conv1 = nn.Conv2d(1 * levels, 32, kernel_size=3, stride=1, padding=1)
+        self.conv2 = nn.Conv2d(32, 64, kernel_size=3, stride=1, padding=1)
+        self.fc1 = nn.Linear(64 * 7 * 7, 128)
+        self.fc2 = nn.Linear(128, 10)
 
     def forward(self, x):
-        # Input is thermometer-encoded image: shape [B, levels, H, W]
-        x = self.features(x)
+        x = F.relu(self.conv1(x))
+        x = F.max_pool2d(x, 2)
+        x = F.relu(self.conv2(x))
+        x = F.max_pool2d(x, 2)
         x = x.view(x.size(0), -1)
         x = F.relu(self.fc1(x))
         x = self.fc2(x)
